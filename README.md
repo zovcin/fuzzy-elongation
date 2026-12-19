@@ -120,4 +120,4 @@ MIT, see `LICENSE`.
 
 ## Citation
 
-Please cite the paper and this software. The metadata are in `CITATION.cff`. The archived version is on Zenodo, https://doi.org/10.5281/zenodo.XXXXXXX.
+Please cite the paper and this software. The metadata are in `CITATION.cff`. The archived version is on Zenodo, https://doi.org/10.5281/zenodo.25417345.
