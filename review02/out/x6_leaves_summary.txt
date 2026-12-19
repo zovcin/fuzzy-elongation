@@ -1,0 +1,14 @@
+leaves: 75 images, total 3058 s
+  E        median 1.6139  [5%: 1.3920, 95%: 1.9313]
+  E_MBR    median 1.6188  [5%: 1.3763, 95%: 1.9946]
+  E~_MBR   median 1.6228  [5%: 1.3914, 95%: 1.9934]
+  [3]      median 1.6635  [5%: 1.4567, 95%: 1.9991]
+  moments  median 1.7345  [5%: 1.5058, 95%: 2.1113]
+  E_MBR > E in 68.0% of the images; E_MBR > 1.01 E in 62.7%
+  [3] > E in 82.7%;  relative difference (E_MBR - E)/E: median 0.0229  [5%: -0.0692, 95%: 0.0684]
+  axis proj_axis vs mbr_axis (orientation defined: 67 images): median 2.9 deg, within 5 deg 73%, > 30 deg 0%
+  axis proj_axis vs mom_axis (orientation defined: 67 images): median 2.3 deg, within 5 deg 79%, > 30 deg 0%
+  axis mbr_axis vs mom_axis (orientation defined: 67 images): median 3.3 deg, within 5 deg 66%, > 30 deg 0%
+  axis proj_axis vs d3_axis (orientation defined: 67 images): median 3.0 deg, within 5 deg 78%, > 30 deg 0%
+  n_near > 1 (no unique orientation) in 10.7% of the images
+  failed: 0 []

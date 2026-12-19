@@ -1,0 +1,12 @@
+adaptive n0=18 tau=0.0001 max rel err 1.22e-04 (worst: thin rectangle 20:1) | mean 9.69e-06 | max angle err 0.006 deg | evals median 66 max 320 | time median 2.61s
+adaptive n0=18 tau=0.001 max rel err 1.22e-04 (worst: thin rectangle 20:1) | mean 9.69e-06 | max angle err 0.006 deg | evals median 66 max 320 | time median 2.78s
+adaptive n0=36 tau=0.0001 max rel err 1.13e-04 (worst: thin rectangle 20:1) | mean 8.18e-06 | max angle err 0.004 deg | evals median 97 max 547 | time median 3.44s
+adaptive n0=36 tau=0.001 max rel err 1.13e-04 (worst: thin rectangle 20:1) | mean 8.18e-06 | max angle err 0.004 deg | evals median 97 max 547 | time median 3.61s
+adaptive n0=9 tau=0.0001 max rel err 5.58e-05 (worst: thin rectangle 20:1) | mean 2.10e-06 | max angle err 0.005 deg | evals median 52 max 200 | time median 2.09s
+adaptive n0=9 tau=0.001  max rel err 5.58e-05 (worst: thin rectangle 20:1) | mean 2.10e-06 | max angle err 0.004 deg | evals median 52 max 200 | time median 2.17s
+hybrid n0=36 tau=1e-4    max rel err 1.98e-04 (worst: thin rectangle 20:1) | mean 1.70e-05 | max angle err 0.005 deg | evals median 140 max 2737 | time median 2.19s
+simple 36                max rel err 9.29e-06 (worst: circle) | mean -3.63e-06 | max angle err 0.006 deg | evals median 52 max 58 | time median 1.56s
+
+Gaussian-ramp ellipse    simple 36                E_ref=1.497189 rel=-4.77e-07 ang=0.005 evals=58 t=2.30s
+Gaussian-ramp ellipse    adaptive n0=9 tau=0.001  E_ref=1.497189 rel=-3.18e-07 ang=0.003 evals=53 t=2.13s
+Gaussian-ramp ellipse    adaptive n0=9 tau=0.0001 E_ref=1.497189 rel=-3.18e-07 ang=0.003 evals=53 t=2.09s

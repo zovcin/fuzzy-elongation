@@ -1,0 +1,11 @@
+# Packages for Python 3.14 (tested on Windows 11, 18 Dec 2026).
+# requirements.txt pins the versions used for the paper (Python 3.13). Those
+# numpy, scipy and numba versions have no wheels for Python 3.14.
+# Newer numpy and scipy can change results in the last printed digit.
+# Install with:  python -m pip install -r requirements-py314.txt
+numpy>=2.5
+scipy>=1.18
+numba>=0.68
+opencv-python==4.10.0.84
+pillow
+matplotlib

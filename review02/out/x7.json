@@ -1,0 +1,207 @@
+{
+ "env": {
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "scipy": "1.15.3",
+  "opencv": "4.10.0",
+  "numba": "0.61.2",
+  "cpu": "x86_64",
+  "os": "Linux-6.12.121+deb13-amd64-x86_64-with-glibc2.41",
+  "threads": 1
+ },
+ "rows": [
+  {
+   "image": "Gaussian-ramp ellipse",
+   "size": [
+    1024,
+    1024
+   ],
+   "support": 542336,
+   "setup_footprint": {
+    "median": 0.026424265997775365,
+    "iqr": 0.0013843500055372715
+   },
+   "kept_after_pruning": 203664,
+   "one_angle_floor": {
+    "median": 0.04973115099710412,
+    "iqr": 0.0002775269967969507
+   },
+   "one_angle_footprint": {
+    "median": 0.049999481998384,
+    "iqr": 0.0002583460009191185
+   },
+   "search_simple36_footprint": {
+    "median": 1.3735774379965733,
+    "iqr": 0.0009315240022260696
+   },
+   "evals_simple36": 58,
+   "search_adaptive_footprint": {
+    "median": 2.528489857999375,
+    "iqr": 0.01925865200610133
+   },
+   "evals_adaptive": 105,
+   "search_hybrid": {
+    "median": 1.668820484999742,
+    "iqr": 0.04077044299629051
+   },
+   "evals_hybrid": 117,
+   "alpha_cut_rectangles_255": {
+    "median": 0.1800131269992562,
+    "iqr": 0.0005440459935925901
+   },
+   "moments": {
+    "median": 0.004376290999061894,
+    "iqr": 0.00013592400500783697
+   },
+   "rosin": {
+    "median": 41.65362318199914,
+    "iqr": 0.0
+   }
+  },
+  {
+   "image": "fuzzy rectangle",
+   "size": [
+    375,
+    345
+   ],
+   "support": 38322,
+   "setup_footprint": {
+    "median": 0.0029049400036456063,
+    "iqr": 1.5719000657554716e-05
+   },
+   "kept_after_pruning": 29030,
+   "one_angle_floor": {
+    "median": 0.002399807002802845,
+    "iqr": 1.7908991139847785e-05
+   },
+   "one_angle_footprint": {
+    "median": 0.0052033459942322224,
+    "iqr": 2.5105997337959707e-05
+   },
+   "search_simple36_footprint": {
+    "median": 0.09682299399719341,
+    "iqr": 9.120198956225067e-05
+   },
+   "evals_simple36": 45,
+   "search_adaptive_footprint": {
+    "median": 0.18342413199570728,
+    "iqr": 0.0002747129983617924
+   },
+   "evals_adaptive": 86,
+   "search_hybrid": {
+    "median": 0.07682272999954876,
+    "iqr": 6.894599937368184e-05
+   },
+   "evals_hybrid": 102,
+   "alpha_cut_rectangles_255": {
+    "median": 0.08142505899741082,
+    "iqr": 8.593499660491943e-05
+   },
+   "moments": {
+    "median": 0.0004346549976617098,
+    "iqr": 4.084999090991914e-06
+   },
+   "rosin": {
+    "median": 2.6008045130001847,
+    "iqr": 0.0
+   }
+  },
+  {
+   "image": "leaf photograph",
+   "size": [
+    1818,
+    1319
+   ],
+   "support": 2397515,
+   "setup_footprint": {
+    "median": 0.07738723899819888,
+    "iqr": 0.00725156699627405
+   },
+   "kept_after_pruning": 1793053,
+   "one_angle_floor": {
+    "median": 0.27679876099864487,
+    "iqr": 0.0026315330032957718
+   },
+   "one_angle_footprint": {
+    "median": 0.37024506299349014,
+    "iqr": 0.001083235998521559
+   },
+   "search_simple36_footprint": {
+    "median": 13.83033551400149,
+    "iqr": 0.0018075410043820739
+   },
+   "evals_simple36": 49,
+   "search_adaptive_footprint": {
+    "median": 27.029896910004027,
+    "iqr": 0.004983935003110673
+   },
+   "evals_adaptive": 95,
+   "search_hybrid": {
+    "median": 9.332775802999095,
+    "iqr": 0.003305032994830981
+   },
+   "evals_hybrid": 107,
+   "alpha_cut_rectangles_255": {
+    "median": 0.6623014279975905,
+    "iqr": 0.0003828069966402836
+   },
+   "moments": {
+    "median": 0.010070320997328963,
+    "iqr": 4.208899918012321e-05
+   },
+   "rosin": {
+    "median": 108.20818995700392,
+    "iqr": 0.0
+   }
+  },
+  {
+   "image": "MRI slice",
+   "size": [
+    512,
+    512
+   ],
+   "support": 241084,
+   "setup_footprint": {
+    "median": 0.007732072997896466,
+    "iqr": 0.00010351999662816525
+   },
+   "kept_after_pruning": 209004,
+   "one_angle_floor": {
+    "median": 0.022130563003884163,
+    "iqr": 7.457500760210678e-05
+   },
+   "one_angle_footprint": {
+    "median": 0.03145185600442346,
+    "iqr": 0.00011836500198114663
+   },
+   "search_simple36_footprint": {
+    "median": 1.3265664290011046,
+    "iqr": 0.00480008999875281
+   },
+   "evals_simple36": 57,
+   "search_adaptive_footprint": {
+    "median": 2.287371649996203,
+    "iqr": 0.000200071997824125
+   },
+   "evals_adaptive": 98,
+   "search_hybrid": {
+    "median": 0.7469425630042679,
+    "iqr": 0.000616947996604722
+   },
+   "evals_hybrid": 112,
+   "alpha_cut_rectangles_255": {
+    "median": 0.11349980099475943,
+    "iqr": 0.0002753649969235994
+   },
+   "moments": {
+    "median": 0.0007240179984364659,
+    "iqr": 7.782000466249883e-06
+   },
+   "rosin": {
+    "median": 7.269827558004181,
+    "iqr": 0.0
+   }
+  }
+ ],
+ "peak_rss_mb": 641.73046875
+}

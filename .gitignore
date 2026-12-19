@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+# third-party data, download separately (see README)
+MPEG-7/
+leaves/
+test/l14nr001.tif
+test/l14nr001_MBRs.png
+proba/turtle-*.gif
+# local output
+review02/out/demo02/
+review02/check_env_report.txt

@@ -1,0 +1,59 @@
+environment: {'python': '3.13.5', 'numpy': '2.2.4', 'scipy': '1.15.3', 'opencv': '4.10.0', 'numba': '0.61.2', 'cpu': 'x86_64', 'os': 'Linux-6.12.121+deb13-amd64-x86_64-with-glibc2.41', 'threads': 1}
+peak resident memory: 642 MB
+median [IQR] in seconds over 5 runs (Rosin 1)
+
+Gaussian-ramp ellipse [1024, 1024] support 542336 kept 203664
+  setup_footprint                0.0264 [0.0014]
+  one_angle_floor                0.0497 [0.0003]
+  one_angle_footprint            0.0500 [0.0003]
+  search_simple36_footprint      1.3736 [0.0009]
+  evals_simple36                 58
+  search_adaptive_footprint      2.5285 [0.0193]
+  evals_adaptive                 105
+  search_hybrid                  1.6688 [0.0408]
+  evals_hybrid                   117
+  alpha_cut_rectangles_255       0.1800 [0.0005]
+  moments                        0.0044 [0.0001]
+  rosin                          41.6536 [0.0000]
+
+fuzzy rectangle [375, 345] support 38322 kept 29030
+  setup_footprint                0.0029 [0.0000]
+  one_angle_floor                0.0024 [0.0000]
+  one_angle_footprint            0.0052 [0.0000]
+  search_simple36_footprint      0.0968 [0.0001]
+  evals_simple36                 45
+  search_adaptive_footprint      0.1834 [0.0003]
+  evals_adaptive                 86
+  search_hybrid                  0.0768 [0.0001]
+  evals_hybrid                   102
+  alpha_cut_rectangles_255       0.0814 [0.0001]
+  moments                        0.0004 [0.0000]
+  rosin                          2.6008 [0.0000]
+
+leaf photograph [1818, 1319] support 2397515 kept 1793053
+  setup_footprint                0.0774 [0.0073]
+  one_angle_floor                0.2768 [0.0026]
+  one_angle_footprint            0.3702 [0.0011]
+  search_simple36_footprint      13.8303 [0.0018]
+  evals_simple36                 49
+  search_adaptive_footprint      27.0299 [0.0050]
+  evals_adaptive                 95
+  search_hybrid                  9.3328 [0.0033]
+  evals_hybrid                   107
+  alpha_cut_rectangles_255       0.6623 [0.0004]
+  moments                        0.0101 [0.0000]
+  rosin                          108.2082 [0.0000]
+
+MRI slice [512, 512] support 241084 kept 209004
+  setup_footprint                0.0077 [0.0001]
+  one_angle_floor                0.0221 [0.0001]
+  one_angle_footprint            0.0315 [0.0001]
+  search_simple36_footprint      1.3266 [0.0048]
+  evals_simple36                 57
+  search_adaptive_footprint      2.2874 [0.0002]
+  evals_adaptive                 98
+  search_hybrid                  0.7469 [0.0006]
+  evals_hybrid                   112
+  alpha_cut_rectangles_255       0.1135 [0.0003]
+  moments                        0.0007 [0.0000]
+  rosin                          7.2698 [0.0000]

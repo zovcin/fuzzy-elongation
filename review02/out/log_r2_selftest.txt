@@ -1,0 +1,7 @@
+R1 example: floor r(t) = 2.0000, r(t+pi) = 0.5000;  footprint r(t) = 1.100000, r(t+pi) = 1.100000
+pruning: kept 3196/3527, max width difference 1.19e-12
+40x10 rectangle: E = 4.000000 (exact 4), E_MBR = 4.000000, [3] = 4.000000
+../test/fuzzy_rectangle.png: E=1.4944 th=150.00 n_near=1 gap=nan E_MBR=1.4944 Et=1.4942 D3=1.4945 mom=1.5000 evals=86 t_search=0.2s t_rect=0.1s total=0.3s
+   hybrid: E=1.4944 th=150.00 evals=102 t_search=0.1s rosin=1.5044 (4.8s)
+../test/exp_ell_bw.png: E=1.4972 th=119.75 n_near=1 gap=nan E_MBR=1.4949 Et=1.4904 D3=1.4975 mom=1.5000 evals=105 t_search=2.7s t_rect=0.2s total=2.9s
+   hybrid: E=1.4972 th=119.74 evals=117 t_search=2.0s rosin=1.5024 (50.2s)

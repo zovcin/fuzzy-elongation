@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this software."
+title: "fuzzy-elongation: code and test images for \"Projection-based and bounding-rectangle elongation of two-dimensional fuzzy sets: comparison and application\""
+type: software
+authors:
+  - family-names: "Ralević"
+    given-names: "Nebojša"
+    affiliation: "University of Novi Sad, Faculty of Technical Sciences"
+    orcid: "https://orcid.org/0000-0002-3825-9822"
+  - family-names: "Stamenković"
+    given-names: "Andrijana"
+    affiliation: "University of Novi Sad, Faculty of Technical Sciences"
+    orcid: "https://orcid.org/0009-0003-4452-6370"
+  - family-names: "Ovcin"
+    given-names: "Zoran"
+    affiliation: "University of Novi Sad, Faculty of Technical Sciences"
+    orcid: "https://orcid.org/0000-0002-4097-8797"
+repository-code: "https://github.com/zovcin/fuzzy-elongation"
+license: MIT
+keywords:
+  - fuzzy sets
+  - shape analysis
+  - shape descriptors
+  - elongation
+  - orientation
+  - minimum bounding rectangle
+  - alpha-cuts
+  - image analysis

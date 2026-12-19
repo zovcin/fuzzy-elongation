@@ -1,0 +1,19 @@
+mpeg7: 1400 images, total 1089 s
+  E        median 1.5936  [5%: 1.0228, 95%: 3.7093]
+  E_MBR    median 1.5252  [5%: 1.0146, 95%: 3.7121]
+  E~_MBR   median 1.5296  [5%: 1.0145, 95%: 3.7597]
+  [3]      median 1.5941  [5%: 1.0235, 95%: 3.7139]
+  moments  median 1.7521  [5%: 1.0081, 95%: 4.8811]
+  E_MBR > E in 40.4% of the images; E_MBR > 1.01 E in 1.4%
+  [3] > E in 93.6%;  relative difference (E_MBR - E)/E: median -0.0015  [5%: -0.1783, 95%: 0.0033]
+  axis proj_axis vs mbr_axis (orientation defined: 1089 images): median 0.6 deg, within 5 deg 69%, > 30 deg 11%
+  axis proj_axis vs mom_axis (orientation defined: 1089 images): median 3.4 deg, within 5 deg 61%, > 30 deg 5%
+  axis mbr_axis vs mom_axis (orientation defined: 1089 images): median 4.5 deg, within 5 deg 53%, > 30 deg 13%
+  axis proj_axis vs d3_axis (orientation defined: 1089 images): median 0.1 deg, within 5 deg 99%, > 30 deg 0%
+  n_near > 1 (no unique orientation) in 20.6% of the images
+  within-class coefficient of variation of E       : median 0.093 (whole set 0.620)
+  within-class coefficient of variation of E_MBR   : median 0.101 (whole set 0.643)
+  within-class coefficient of variation of [3]     : median 0.094 (whole set 0.619)
+  within-class coefficient of variation of moments : median 0.110 (whole set 0.716)
+  failed: 0 []
+  (recomputed from x6_mpeg7.csv without the two overview images)
