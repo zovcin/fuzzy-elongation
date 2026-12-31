@@ -88,7 +88,7 @@ cd review02
 run_all.bat           # Windows
 ```
 
-Each script writes its log to `out/log_<script>.txt` and its results to `out/`. The whole run takes about 7–8 hours on a 4-core machine, most of it in `r2_x5_noise.py`. Each script can also be run on its own, for example `python r2_x1_table.py`. Before rerunning the noise experiment from scratch, delete `out/x5_clean.json`, `out/x5_partial.jsonl` and `out/x5_ext.jsonl`. Otherwise the saved rows are reused. `r2_x7_timing.py` runs last and should run on an idle machine.
+Each script writes its log to `out/log_<script>.txt` and its results to `out/`. The whole run takes about 20 hours on a 4-core machine, most of it in `r2_x5_noise.py`. Its step `r2_x5_noise.py rosin` alone takes about 12 hours: it fits Rosin's rectangle to the first 20 noise realisations of the seven configurations in Table 7, with the same seeds as the other descriptors (added in v1.1, for the second review round). Each script can also be run on its own, for example `python r2_x1_table.py`. Before rerunning the noise experiment from scratch, delete `out/x5_clean.json`, `out/x5_partial.jsonl`, `out/x5_ext.jsonl` and `out/x5_rosin.jsonl`. Otherwise the saved rows are reused. `r2_x7_timing.py` runs last and should run on an idle machine.
 
 ### Third-party data, not included
 

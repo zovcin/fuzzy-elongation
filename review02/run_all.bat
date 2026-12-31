@@ -26,6 +26,7 @@ call :run r2_x6_datasets_mpeg7  r2_x6_datasets.py mpeg7
 call :run r2_x6_datasets_leaves r2_x6_datasets.py leaves
 call :run r2_x5_noise           r2_x5_noise.py
 call :run r2_x5_noise_extend    r2_x5_noise.py extend
+call :run r2_x5_noise_rosin     r2_x5_noise.py rosin
 call :run r2_x7_timing          r2_x7_timing.py
 echo === finished %TIME:~0,8%
 endlocal

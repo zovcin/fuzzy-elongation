@@ -6,7 +6,9 @@
 #   grey noise:   g + N(0, sigma^2), sigma = 2, 5, 10 grey levels, rounded and clipped
 # Placements: P per configuration (Rosin's fit, which is slow, on the first P_ROSIN only).
 # Run: "python r2_x5_noise.py" (first run, 4 images), "... extend" (2 more images, then placements P..P_EXT-1
-# of the first 4 images, appended to out/x5_ext.jsonl), "... summary" (merge all saved rows).
+# of the first 4 images, appended to out/x5_ext.jsonl), "... rosin" (round 2: Rosin's fit on placements
+# 1..P_ROSIN2-1 of the configurations of the paper's table, same seeds, appended to out/x5_rosin.jsonl),
+# "... summary" (merge all saved rows).
 # Output: out/x5.csv, out/x5_clean.json, out/x5_summary.txt
 import os, sys, csv, json, time
 import numpy as np
@@ -25,6 +27,9 @@ CONFIGS = ([("pixels", n, m) for n in (1, 5, 20) for m in ("1", "0.5", "U")] +
            [("gauss", s, "-") for s in (2, 5, 10)])
 P = int(os.environ.get("R2_X5_P", "20"))
 P_ROSIN = int(os.environ.get("R2_X5_PROSIN", "1"))   # Rosin takes minutes per fit
+P_ROSIN2 = int(os.environ.get("R2_X5_PROSIN2", "20"))  # round 2: Rosin placements for the table configurations
+TABLE_CONFIGS = [("pixels", 1, "1"), ("pixels", 20, "1"), ("pixels", 20, "U"), ("density", 1e-3, "1"),
+                 ("density", 1e-2, "1"), ("gauss", 2, "-"), ("gauss", 10, "-")]
 KEYS = [("E", "proj_axis"), ("E_MBR", "mbr_axis"), ("E_MBR_open", "mbr_open_axis"), ("E_D3", "d3_axis"),
         ("E_mom", "mom_axis"), ("E_rosin", "rosin_axis")]
 
@@ -61,6 +66,28 @@ def task(args):
         row[e] = d.get(e, float("nan")); row[a] = d.get(a, float("nan"))
     row["n_near"], row["gap"], row["mbr_R"] = d["n_near"], d["gap"], d["mbr_R"]
     return row
+
+
+def task_rosin(args):
+    """Rosin's fit only, on exactly the noisy image of task(args)."""
+    path, cfg, k = args
+    lv = to_levels(load_mu(os.path.join(ROOT, path)))
+    seed = k + 1000 * CONFIGS.index(cfg) + 100000 * [p_ for p_, _ in IMAGES].index(path)
+    noisy = perturb(lv, cfg, seed)
+    t0 = time.time()
+    ro = rosin(to_levels(noisy / 255.0).astype(np.float64) / 255.0)     # the same m as in describe()
+    return dict(image=path, kind=cfg[0], amount=cfg[1], memb=cfg[2], k=k, seed=seed, seconds=time.time() - t0,
+                E_rosin=ro["E"], rosin_axis=ro["angle"])
+
+
+def merge_rosin(rows, extra):
+    """Put the round-2 Rosin fits into the rows of the same image, configuration and placement."""
+    idx = {(r["image"], r["kind"], r["amount"], r["memb"], r["k"]): r for r in rows}
+    for e in extra:
+        r = idx.get((e["image"], e["kind"], e["amount"], e["memb"], e["k"]))
+        if r is not None:
+            r["E_rosin"], r["rosin_axis"] = e["E_rosin"], e["rosin_axis"]
+    return rows
 
 
 def clean(path):
@@ -107,6 +134,19 @@ if __name__ == "__main__":
     nproc = int(os.environ.get("R2_NPROC", "4"))
     mode = sys.argv[1] if len(sys.argv) > 1 else "first"
     part1, part2 = os.path.join(out, "x5_partial.jsonl"), os.path.join(out, "x5_ext.jsonl")
+    part3 = os.path.join(out, "x5_rosin.jsonl")
+    if mode == "rosin":
+        order = ["test/l14nr001.tif", "test/fuzzy_hexagon_bw.png", "test/double_fuzzy_hexagon_bw.png",
+                 "test/exp_ell_bw.png", "test/mri_scan.png", "test/fuzzy_rectangle.png"]   # slowest first
+        jobs = [(path, cfg, k) for path in order for cfg in TABLE_CONFIGS for k in range(P_ROSIN, P_ROSIN2)]
+        done = {(r["image"], r["kind"], r["amount"], r["memb"], r["k"]) for r in read_jsonl(part3)}
+        jobs = [j for j in jobs if (j[0], j[1][0], j[1][1], j[1][2], j[2]) not in done]
+        print(f"rosin: {len(jobs)} jobs", flush=True)
+        with Pool(nproc) as p, open(part3, "a") as fp:
+            for i, r in enumerate(p.imap_unordered(task_rosin, jobs, chunksize=1)):
+                fp.write(json.dumps(r) + "\n"); fp.flush()
+                print(f"{i + 1}/{len(jobs)} {r['image']} {r['kind']} {r['amount']} {r['memb']} k={r['k']} "
+                      f"{r['seconds']:.0f}s", flush=True)
     if mode in ("first", "extend"):
         with Pool(nproc) as p:
             if mode == "first":
@@ -130,7 +170,7 @@ if __name__ == "__main__":
                     fp.write(json.dumps(r) + "\n"); fp.flush()
     # "summary" (or the end of a run): merge all saved rows
     ref = json.load(open(os.path.join(out, "x5_clean.json")))
-    rows = read_jsonl(part1, part2)
+    rows = merge_rosin(read_jsonl(part1, part2), read_jsonl(part3))
     L = summarise(rows, ref)
     with open(os.path.join(out, "x5.csv"), "w", newline="") as f:
         keys = list(dict.fromkeys(k for r in rows for k in r))
